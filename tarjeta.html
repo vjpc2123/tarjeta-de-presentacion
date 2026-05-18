@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Victor Peña — Científico de Datos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #020b18;
+      --blue-900:  #0a1628;
+      --blue-800:  #0d2144;
+      --blue-700:  #0f3460;
+      --blue-600:  #1a4f8a;
+      --blue-500:  #1e6db5;
+      --blue-400:  #2d8de0;
+      --blue-300:  #56b0f5;
+      --blue-200:  #93ceff;
+      --blue-100:  #d0eaff;
+      --cyan:      #00d4ff;
+      --glow:      rgba(0, 212, 255, 0.18);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse at 20% 50%, #061428 0%, #020b18 60%, #000 100%);
+      padding: 24px;
+    }
+
+    /* ── dot grid background ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(45,141,224,0.18) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 400px;
+      position: relative;
+      z-index: 1;
+      border-radius: 28px;
+      background: linear-gradient(160deg, #0d1f3c 0%, #08111f 100%);
+      border: 1px solid rgba(45,141,224,0.25);
+      box-shadow:
+        0 0 0 1px rgba(0,212,255,0.06),
+        0 24px 80px rgba(0,0,0,0.7),
+        0 0 60px rgba(13,52,96,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+      overflow: hidden;
+    }
+
+    /* ── animated top glow bar ── */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 10%; right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--blue-400), var(--cyan), transparent);
+      border-radius: 999px;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { opacity: 0.5; transform: scaleX(0.7); }
+      50%       { opacity: 1;   transform: scaleX(1);   }
+    }
+
+    /* ── large decorative circle ── */
+    .card::after {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(29,107,181,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ─────────── HEADER ─────────── */
+    .card-header {
+      padding: 36px 32px 28px;
+      position: relative;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--blue-700), var(--blue-500));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(13,52,96,0.6), 0 0 0 1px rgba(45,141,224,0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(0,212,255,0.08);
+      border: 1px solid rgba(0,212,255,0.2);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(120deg, #ffffff 0%, var(--blue-200) 50%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .title {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--blue-300);
+      letter-spacing: 0.3px;
+    }
+
+    .title span {
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      vertical-align: middle;
+      margin-right: 7px;
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    /* ── divider ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(45,141,224,0.3), transparent);
+      margin: 0 32px;
+    }
+
+    /* ─────────── BODY ─────────── */
+    .card-body {
+      padding: 24px 32px 32px;
+    }
+
+    .section-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(45,141,224,0.5);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .contact-item a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(13,33,68,0.5);
+      border: 1px solid rgba(45,141,224,0.1);
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-item a::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,212,255,0.04), transparent);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .contact-item a:hover {
+      border-color: rgba(0,212,255,0.35);
+      background: rgba(13,33,68,0.8);
+      transform: translateX(4px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,212,255,0.1);
+    }
+
+    .contact-item a:hover::before { opacity: 1; }
+
+    .icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon svg { width: 15px; height: 15px; }
+
+    .icon-email    { background: rgba(234,67,53,0.12);  border: 1px solid rgba(234,67,53,0.15); }
+    .icon-phone    { background: rgba(0,212,255,0.08);  border: 1px solid rgba(0,212,255,0.15); }
+    .icon-linkedin { background: rgba(10,102,194,0.12); border: 1px solid rgba(10,102,194,0.2); }
+    .icon-github   { background: rgba(255,255,255,0.05);border: 1px solid rgba(255,255,255,0.08);}
+
+    .contact-text { display: flex; flex-direction: column; }
+
+    .contact-label {
+      font-size: 11px;
+      color: rgba(45,141,224,0.5);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .contact-value {
+      font-size: 14px;
+      color: rgba(208,234,255,0.85);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    /* ─────────── SKILLS ─────────── */
+    .skills-section { margin-top: 4px; }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .skill-tag {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      color: var(--blue-300);
+      background: rgba(13,33,68,0.6);
+      border: 1px solid rgba(45,141,224,0.18);
+      letter-spacing: 0.2px;
+      transition: all 0.2s;
+      cursor: default;
+    }
+
+    .skill-tag:hover {
+      background: rgba(29,107,181,0.2);
+      border-color: rgba(0,212,255,0.4);
+      color: var(--cyan);
+    }
+
+    /* ─────────── FOOTER ─────────── */
+    .card-footer {
+      margin: 24px 32px 0;
+      padding: 16px 0 28px;
+      border-top: 1px solid rgba(45,141,224,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-text {
+      font-size: 12px;
+      color: rgba(45,141,224,0.35);
+      letter-spacing: 0.8px;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: rgba(0,212,255,0.6);
+    }
+
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 6px var(--cyan);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-header">
+      <div class="header-top">
+        <div class="avatar">VP</div>
+        <div class="badge">Data Science</div>
+      </div>
+      <div class="name">Victor Peña</div>
+      <div class="title"><span></span>Científico de Datos</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card-body">
+      <p class="section-label">Contacto</p>
+      <ul class="contact-list">
+        <li class="contact-item">
+          <a href="mailto:vpena@infotep.gob.do">
+            <div class="icon icon-email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ea4335" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </div>
+            <div class="contact-text">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">vpena@infotep.gob.do</span>
+            </div>
+          </a>
+        </li>
+        <li class="contact-item">
+          <a href="tel:+18298914440">
+            <div class="icon icon-phone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.14 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.05 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 16.92z"/>
+              </svg>
+            </div>
+            <div class="contact-text">
+              <span class="contact-label">Teléfono</span>
+              <span class="contact-value">829-891-4440</span>
+            </div>
+          </a>
+        </li>
+        <li class="contact-item">
+          <a href="https://linkedin.com/in/victor-pena-a167a" target="_blank" rel="noopener">
+            <div class="icon icon-linkedin">
+              <svg viewBox="0 0 24 24" fill="#0a66c2">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+              </svg>
+            </div>
+            <div class="contact-text">
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-value">linkedin.com/in/victor-pena-a167a</span>
+            </div>
+          </a>
+        </li>
+        <li class="contact-item">
+          <a href="https://github.com/vjpc2123" target="_blank" rel="noopener">
+            <div class="icon icon-github">
+              <svg viewBox="0 0 24 24" fill="rgba(147,206,255,0.8)">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>
+              </svg>
+            </div>
+            <div class="contact-text">
+              <span class="contact-label">GitHub</span>
+              <span class="contact-value">github.com/vjpc2123</span>
+            </div>
+          </a>
+        </li>
+      </ul>
+
+      <div class="skills-section">
+        <p class="section-label">Especialidades</p>
+        <div class="skills">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Machine Learning</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Data Visualization</span>
+          <span class="skill-tag">Statistics</span>
+          <span class="skill-tag">Power BI</span>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <span class="footer-text">INFOTEP · DO</span>
+        <div class="status">
+          <div class="status-dot"></div>
+          Disponible
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
